@@ -8,8 +8,6 @@
 
 **[커밋 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/커밋-컨벤션)**
 
----
-
 ## 프로젝트 상세 
 
 ### 기술
