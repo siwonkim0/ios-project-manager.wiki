@@ -1,6 +1,6 @@
 ## [Home](https://github.com/siwonkim0/ios-project-manager/wiki/Home)
 
-### 그라운드 룰
+## 그라운드 룰
 
 **[지킬 규칙](https://github.com/siwonkim0/ios-project-manager/wiki/지킬-규칙)**
 
