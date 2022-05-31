@@ -4,4 +4,4 @@
 
 - **[지킬 규칙](https://github.com/siwonkim0/ios-project-manager/wiki/지킬-규칙)**
 - **[코드 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/코드-컨벤션)**
-- *[커밋 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/커밋-컨벤션)**
+- **[커밋 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/커밋-컨벤션)**
