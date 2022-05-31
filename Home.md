@@ -8,9 +8,9 @@
 
 ## 프로젝트 상세
 
-### UI구성 / UML(아키텍처) 도식화
+### 설계
 
-- **[Architecture]()
+- **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM---CleanArchitecture)**
 
 ### 기술
 
