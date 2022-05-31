@@ -18,7 +18,7 @@
 
 ### 설계 및 구현
 
-- **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM---CleanArchitecture)**
+- **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-CleanArchitecture)**
 - **[핵심 기능](https://github.com/siwonkim0/ios-project-manager/wiki/핵심-기능)**
 
 ### 트러블 슈팅
