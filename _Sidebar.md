@@ -12,20 +12,16 @@
 ### 기술
 
 **[기술 스택](https://github.com/siwonkim0/ios-project-manager/wiki/기술-스택)**
+- **사용하는 기술에 대한 고민**
+  - **[MVVM vs MVC](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-vs-MVC)**
+  - **[RestAPI?](https://github.com/siwonkim0/ios-project-manager/wiki/Rest-API%3F)**
 
-<details>
-<summary>설계 및 구현</summary>
-<div markdown="1">
+### 설계 및 구현
 
 - **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM---CleanArchitecture)**
 - **[핵심 기능](https://github.com/siwonkim0/ios-project-manager/wiki/핵심-기능)**
 
-</div>
-</details>
-
-<details>
-<summary>트러블 슈팅</summary>
-<div markdown="2">
+### 트러블 슈팅
 
 - **[Label Layout 기기별 대응](https://github.com/siwonkim0/ios-project-manager/wiki/Label-Layout-%EA%B8%B0%EA%B8%B0%EB%B3%84-%EB%8C%80%EC%9D%91)**
 - **[Lazy](https://github.com/siwonkim0/ios-project-manager/wiki/Lazy)**
@@ -33,8 +29,3 @@
 - **[TableView HeaderView 공백 제거](https://github.com/siwonkim0/ios-project-manager/wiki/TableView-HeaderView-%EA%B3%B5%EB%B0%B1-%EC%A0%9C%EA%B1%B0)**
 - **[ViewModel 공유 문제](https://github.com/siwonkim0/ios-project-manager/wiki/ViewModel-공유-문제)**
 - **[View 역할 분리](https://github.com/siwonkim0/ios-project-manager/wiki/View-역할-분리)**
-
-</div>
-</details>
-
----
