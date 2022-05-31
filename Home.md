@@ -21,3 +21,5 @@
 - **사용하는 기술에 대한 고민**
   - **[MVVM vs MVC](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-vs-MVC)**
   - **[RestAPI?](https://github.com/siwonkim0/ios-project-manager/wiki/Rest-API%3F)**
+
+### 트러블 슈팅
