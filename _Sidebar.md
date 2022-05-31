@@ -12,7 +12,7 @@
 
 ### 기술
 
-**[기술 스택]()**
+**[기술 스택](https://github.com/siwonkim0/ios-project-manager/wiki/기술-스택)**
 
 <details>
 <summary>설계 및 구현</summary>
