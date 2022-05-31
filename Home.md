@@ -8,6 +8,10 @@
 
 ## 프로젝트 상세
 
+### UI구성 / UML(아키텍처) 도식화
+
+- **[Architecture]()
+
 ### 기술
 
 - **[기술 스택](https://github.com/siwonkim0/ios-project-manager/wiki/기술-스택)**
