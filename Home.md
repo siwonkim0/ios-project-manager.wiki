@@ -28,4 +28,5 @@
 - **[Lazy](https://github.com/siwonkim0/ios-project-manager/wiki/Lazy)**
 - **[required init fatal error](https://github.com/siwonkim0/ios-project-manager/wiki/required-init-fatal-error)**
 - **[TableView HeaderView 공백 제거](https://github.com/siwonkim0/ios-project-manager/wiki/TableView-HeaderView-%EA%B3%B5%EB%B0%B1-%EC%A0%9C%EA%B1%B0)**
-- **[ViewModel 공유 문제](https://github.com/siwonkim0/ios-project-manager/wiki/ViewModel-공유-문제)
+- **[ViewModel 공유 문제](https://github.com/siwonkim0/ios-project-manager/wiki/ViewModel-공유-문제)**
+- **[View 역할 분리](https://github.com/siwonkim0/ios-project-manager/wiki/View-역할-분리)**
