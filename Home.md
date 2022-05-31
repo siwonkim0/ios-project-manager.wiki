@@ -11,6 +11,7 @@
 ### 설계
 
 - **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM---CleanArchitecture)**
+- **[핵심 기능](https://github.com/siwonkim0/ios-project-manager/wiki/핵심-기능)**
 
 ### 기술
 
