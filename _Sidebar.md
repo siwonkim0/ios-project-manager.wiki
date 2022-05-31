@@ -27,7 +27,13 @@
 <summary>트러블 슈팅</summary>
 <div markdown="2">
 
-- [Test]()
+- **[Label Layout 기기별 대응](https://github.com/siwonkim0/ios-project-manager/wiki/Label-Layout-%EA%B8%B0%EA%B8%B0%EB%B3%84-%EB%8C%80%EC%9D%91)**
+- **[Lazy](https://github.com/siwonkim0/ios-project-manager/wiki/Lazy)**
+- **[required init fatal error](https://github.com/siwonkim0/ios-project-manager/wiki/required-init-fatal-error)**
+- **[TableView HeaderView 공백 제거](https://github.com/siwonkim0/ios-project-manager/wiki/TableView-HeaderView-%EA%B3%B5%EB%B0%B1-%EC%A0%9C%EA%B1%B0)**
+- **[ViewModel 공유 문제](https://github.com/siwonkim0/ios-project-manager/wiki/ViewModel-공유-문제)**
+- **[View 역할 분리](https://github.com/siwonkim0/ios-project-manager/wiki/View-역할-분리)**
+
 </div>
 </details>
 
