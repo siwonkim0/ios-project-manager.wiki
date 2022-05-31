@@ -1,7 +1,14 @@
 ![projectmana](https://user-images.githubusercontent.com/70251136/171104625-c3f95fe4-b258-4458-98d4-ac4150be5097.png)
 
-### 그라운드 룰
+## 그라운드 룰
 
 - **[지킬 규칙](https://github.com/siwonkim0/ios-project-manager/wiki/지킬-규칙)**
 - **[코드 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/코드-컨벤션)**
 - **[커밋 컨벤션](https://github.com/siwonkim0/ios-project-manager/wiki/커밋-컨벤션)**
+
+## 프로젝트 상세
+
+### 기술
+
+**[기술 스택](https://github.com/siwonkim0/ios-project-manager/wiki/기술-스택)**
+
