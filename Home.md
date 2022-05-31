@@ -15,8 +15,6 @@
 ### 기술
 
 - **[기술 스택](https://github.com/siwonkim0/ios-project-manager/wiki/기술-스택)**
-
-#### 사용하는 기술에 대한 고민
-
-- **[MVVM vs MVC](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-vs-MVC)**
-- **[RestAPI?](https://github.com/siwonkim0/ios-project-manager/wiki/Rest-API%3F)**
+- **사용하는 기술에 대한 고민**
+  - **[MVVM vs MVC](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-vs-MVC)**
+  - **[RestAPI?](https://github.com/siwonkim0/ios-project-manager/wiki/Rest-API%3F)**
