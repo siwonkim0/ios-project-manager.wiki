@@ -1,4 +1,4 @@
-# MVVM + Clean Architecture 구조
+# MVVM + Clean Architecture
 
 ![image](https://i.imgur.com/XploSuX.png)
 
