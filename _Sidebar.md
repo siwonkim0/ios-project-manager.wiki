@@ -17,8 +17,8 @@
 <summary>설계 및 구현</summary>
 <div markdown="1">
 
-- [MVVM with Clean Architecture]()
-- [RxSwift]()
+- **[Architecture](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM---CleanArchitecture)**
+- **[핵심 기능](https://github.com/siwonkim0/ios-project-manager/wiki/핵심-기능)**
 
 </div>
 </details>
