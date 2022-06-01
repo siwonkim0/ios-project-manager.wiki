@@ -156,7 +156,7 @@ tableViews.forEach {
 기존에는 didTapDoneButton 클로저를 통해 done버튼 터치시 뷰가 dismiss되며 뷰모델의 모델을 서버에 업데이트하였다
 
 ```swift
-//EditDetailVC
+# EditDetailViewController
 projectDetailView.setEditingMode(to: false)
 self.dismiss(animated: true) {
     self.updateListView()
@@ -176,13 +176,13 @@ private func updateListView() {
 - 기존 Repository의 데이터 수정
 
 ```swift
-//ListViewModel
+# ListViewModel
 func update(with project: Project) {
     useCase.update(with: project)
     fetchAll()
 }
 
-//usecase
+# usecase
 func update(with project: Project) {
     let oldProject = fetch(with: project.id)
     let newProject = Project(id: oldProject.id, state: oldProject.state, title: project.title, body: project.body, date: project.date)
@@ -190,7 +190,7 @@ func update(with project: Project) {
     projectRepository.update(with: newProject)
 }
 
-// Repository
+# Repository
 func update(with project: Project) {
     projects.updateValue(project, forKey: project.id)
 }
@@ -199,26 +199,26 @@ func update(with project: Project) {
 - 이후 업데이트된 repo의 프로젝트(데이터)를 불러와 viewmodel을 업데이트하고, 클로저를 활용하여 테이블뷰 리로드를 통해 ListVC를 업데이트
 
 ```swift
-// Repository
+# Repository
 func fetchAll() -> [UUID: Project] {
     return projects
 }
 
-//usecase
+# usecase
 func fetchAll() -> [Project] {
     return projectRepository.fetchAll()
         .map { $0.value }
         .sorted { $0.date > $1.date }
 }
 
-//viewmodel
+# ListViewModel
 func fetchAll() {
     projects = useCase.fetchAll()
 }
 ```
 
 ```swift
-//ListVC
+# ListViewController
 viewModel.onUpdated = {
     self.tableViews.forEach {
         $0.reloadData()
@@ -232,7 +232,7 @@ done 버튼을 RxCocoa를 활용하여 observable로 만들고 뷰모델에서 �
 터치 이벤트가 발생하면 viewModel → useCase → Repository 로 데이터가 전달된다
 
 ```swift
-//editVC
+# EditDetailViewController
 private func configureBind() {
     let didTapButtonObservable = editButtonItem.rx.tap
         .do(onNext: { [weak self] in self?.toggleEditMode() })
@@ -265,7 +265,7 @@ private func toggleEditMode() {
 ```
 
 ```swift
-//editVM
+# EditDetailViewModel
 struct Input {
     let didTapDoneButton: Observable<Bool>
 }
@@ -287,7 +287,7 @@ func transform(input: Input) -> Output {
     return output
 }
 
-//usecase
+# usecase
 func update(_ project: Project, to state: ProjectState?) {
     guard let oldProject = fetch(with: project.id) else {
         return
@@ -307,7 +307,7 @@ func update(_ project: Project, to state: ProjectState?) {
 repository가 datasource를 업데이트하고 완료되면 completable를 받아서 BehaviorRelay인 [Project]에 데이터를 업데이트한다
 
 ```swift
-//repository
+# repository
 private lazy var projects = BehaviorRelay<[Project]>(value: [])
 
 func update(_ project: Project) {
