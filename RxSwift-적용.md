@@ -75,6 +75,78 @@ output?.todoProjects
     }.disposed(by: disposeBag)
 ```
 - ListVC에서 할일 터치시 EditDetailVC로 Data 전달
+
+```swift
+# ListViewModel
+var selectedProject: Project?
+var onCellSelected: ((Int, Project) -> Void)?
+
+private func retrieveSelectedData(indexPath: IndexPath, state: ProjectState) -> Project? {
+    var selectedProject: Project?
+    switch state {
+    case .todo:
+        selectedProject = todoProjects[indexPath.row]
+    case .doing:
+        selectedProject = doingProjects[indexPath.row]
+    case .done:
+        selectedProject = doneProjects[indexPath.row]
+    }
+    self.selectedProject = selectedProject
+    return selectedProject
+
+func didSelectRow(indexPath: IndexPath, state: ProjectState) {
+    guard let selectedProject = retrieveSelectedData(indexPath: indexPath, state: state) else {
+        return
+    }
+    onCellSelected?(indexPath.row, selectedProject)
+}
+```
+
+```swift
+# ListViewController
+viewModel?.onCellSelected = { [weak self] index, project in
+     guard let self = self, let viewModel = self.viewModel else {
+          return
+     }
+     let editProjectDetailViewModel = viewModel.createEditDetailViewModel()
+     let editViewController = EditProjectDetailViewController(viewModel: editProjectDetailViewModel, delegate: self)
+     let destinationViewController = UINavigationController(rootViewController: editViewController)
+     destinationViewController.modalPresentationStyle = .formSheet
+     self.present(destinationViewController, animated: true, completion: nil)
+}
+
+func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+    guard let state = (tableView as? ProjectListTableView)?.state else {
+        return
+    }
+    viewModel?.didSelectRow(indexPath: indexPath, state: state)
+}
+```
+
+ListVC에서 할일(Cell) 터치시 기존엔 `onCellSelected` 클로저를 정의하여 DetailVC를 Present하기 전 데이터가 전달되도록 구현하였음
+
+데이터 전달 방법은 이벤트가 발생한 셀의 index와 가진 데이터에 대한 정보(Project.state)를 전달하여 어떤 상태의 프로젝트 중 몇번째 index가 선택된 프로젝트인지 판단함
+
+이를 RxCocoa로 리팩터링하여 기존에 정의됐던 클로저와 Delegate Method를 제거함으로써 Bind Code의 코드 응집도를 높였음 
+
+```swift
+# ListViewController
+tableViews.forEach {
+    $0.rx.modelSelected(Project.self)
+        .subscribe(onNext: { [weak self] project in
+            guard let viewModel = self?.viewModel else {
+                 return
+            }
+            let editProjectDetailViewModel = viewModel.createEditDetailViewModel(with: project)
+            let viewController = EditProjectDetailViewController(viewModel: editProjectDetailViewModel)
+            let destinationViewController = UINavigationController(rootViewController: viewController)
+                    
+            destinationViewController.modalPresentationStyle = .formSheet
+            self?.present(destinationViewController, animated: true, completion: nil)
+        }).disposed(by: disposeBag)
+    }
+```
+
 ### EditDetailVC에서 할일 수정시 Data 업데이트
 1) 클로저 활용
 
