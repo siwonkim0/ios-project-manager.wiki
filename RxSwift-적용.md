@@ -1,6 +1,6 @@
-
-
-
+- 앱 실행시 ListVC에 서버 데이터 불러오기 :RxDataSource
+- ListVC에서 할일 터치시 EditDetailVC로 데이터 전달 : Delegate
+- EditDetailVC에서 할일 수정 : RxSwift
 
 
 ### Input/Output Modeling
