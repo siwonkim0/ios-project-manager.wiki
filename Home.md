@@ -28,6 +28,9 @@
   - **[MVVM vs MVC](https://github.com/siwonkim0/ios-project-manager/wiki/MVVM-vs-MVC)**
   - **[RestAPI?](https://github.com/siwonkim0/ios-project-manager/wiki/Rest-API%3F)**
 
+### 리팩토링
+- **[RxSwift 적용](https://github.com/siwonkim0/ios-project-manager/wiki/RxSwift-%EC%A0%81%EC%9A%A9)**
+
 ### 트러블 슈팅
 
 - **[Label Layout 기기별 대응](https://github.com/siwonkim0/ios-project-manager/wiki/Label-Layout-%EA%B8%B0%EA%B8%B0%EB%B3%84-%EB%8C%80%EC%9D%91)**
