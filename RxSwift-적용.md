@@ -8,7 +8,7 @@
 ### 앱 실행시 ListVC에 Data 불러오기
 #### 클로저
 기존 클로저 방식을 통해  viewModel이 가진 프로젝트가 정상적으로 네트워킹하여 데이터를 가져와 `projects`에 저장할 경우 
-tableView를 Reload하도록 구현하였음
+tableView를 Reload하도록 구현하였다
 
 ```swift
 # ListViewModel
@@ -52,7 +52,7 @@ func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> U
 
 #### RxSwift
 이를 RxSwift를 적용해 정상적으로 네트워킹하여 데이터를 가져왔을 때  
-변경되는 output의 프로퍼티를 `subscribe` 하고 `tableView` 에 데이터를 바인딩하도록 변경하였음
+변경되는 output의 프로퍼티를 `subscribe` 하고 `tableView` 에 데이터를 바인딩하도록 변경했다
 
 ```swift
 let input = ProjectListViewModel.Input()
@@ -80,8 +80,8 @@ output?.todoProjects
 ```
 ### ListVC에서 할일 터치시 EditDetailVC로 Data 전달
 #### 클로저
-ListVC에서 할일(Cell) 터치시 기존엔 `onCellSelected` 클로저를 정의하여 DetailVC를 Present하기 전 데이터가 전달되도록 구현하였음
-데이터 전달 방법은 이벤트가 발생한 셀의 index와 가진 데이터에 대한 정보(Project.state)를 전달하여 어떤 상태의 프로젝트 중 몇번째 index가 선택된 프로젝트인지 판단함
+ListVC에서 할일(Cell) 터치시 기존엔 `onCellSelected` 클로저를 정의하여 DetailVC를 Present하기 전 데이터가 전달되도록 구현하였다  
+데이터 전달 방법은 이벤트가 발생한 셀의 index와 가진 데이터에 대한 정보(Project.state)를 전달하여 어떤 상태의 프로젝트 중 몇번째 index가 선택된 프로젝트인지 판단한다
 ```swift
 # ListViewModel
 var selectedProject: Project?
@@ -130,7 +130,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 ```
 
 #### RxCocoa
-이를 RxCocoa로 리팩터링하여 기존에 정의됐던 클로저와 Delegate Method를 제거함으로써 Bind Code의 코드 응집도를 높였음 
+이를 RxCocoa로 리팩토링하여 기존에 정의됐던 클로저와 Delegate Method를 제거함으로써 Bind Code의 코드 응집도를 높였음 
 
 ```swift
 # ListViewController
@@ -153,7 +153,7 @@ tableViews.forEach {
 ### EditDetailVC에서 할일 수정시 Data 업데이트
 #### 클로저
 
-done 버튼 터치시 뷰가 dismiss되며 뷰모델의 모델을 서버에 업데이트
+기존에는 didTapDoneButton 클로저를 통해 done버튼 터치시 뷰가 dismiss되며 뷰모델의 모델을 서버에 업데이트하였다
 
 ```swift
 //EditDetailVC
@@ -229,7 +229,6 @@ viewModel.onUpdated = {
 #### RxSwift
 
 done 버튼을 RxCocoa를 활용하여 observable로 만들고 뷰모델에서 이를 subscribe하여
-
 터치 이벤트가 발생하면 viewModel → useCase → Repository 로 데이터가 전달된다
 
 ```swift
@@ -305,9 +304,7 @@ func update(_ project: Project, to state: ProjectState?) {
 
 ```
 
-repository가 datasource를 업데이트하고 완료되면 completable를 받아서
-
-BehaviorRelay인 [Project]에 데이터를 업데이트한다
+repository가 datasource를 업데이트하고 완료되면 completable를 받아서 BehaviorRelay인 [Project]에 데이터를 업데이트한다
 
 ```swift
 //repository
@@ -338,5 +335,5 @@ private func getUpdatedDataFromLocalDataSource() {
 
 ### Input/Output Modeling
 
-뷰모델에 Input과 Output을 정의했습니다.
-뷰, 뷰컨트롤러에서 들어오는 입력 값을 Input으로 정의하고 Input과 데이터를 가공하여 뷰에 보여질 데이터를 Output으로 바인딩했습니다.
+뷰모델에 Input과 Output을 정의했다
+뷰, 뷰컨트롤러에서 들어오는 입력 값을 Input으로 정의하고 Input과 데이터를 가공하여 뷰에 보여질 데이터를 Output으로 바인딩하였다
