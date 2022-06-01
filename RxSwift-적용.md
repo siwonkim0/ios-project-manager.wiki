@@ -1,8 +1,8 @@
 크게 세가지 부분에서 데이터 전달 방식을 클로저 -> RxSwift로 리팩토링하였다
 
-[1. 앱 실행시 ListVC에 Data 불러오기](#UI구성-/-UML(아키텍처)-도식화)  
-[2. ListVC에서 할일 터치시 EditDetailVC로 Data 전달](#기술-스택)  
-[3. EditDetailVC에서 할일 수정시 Data 업데이트](#핵심-기능)
+[1. 앱 실행시 ListVC에 Data 불러오기](#앱-실행시-ListVC에-Data-불러오기)  
+[2. ListVC에서 할일 터치시 EditDetailVC로 Data 전달](#ListVC에서-할일-터치시-EditDetailVC로-Data-전달)  
+[3. EditDetailVC에서 할일 수정시 Data 업데이트](#EditDetailVC에서-할일-수정시-Data-업데이트)
 
 
 ### 앱 실행시 ListVC에 Data 불러오기
