@@ -7,7 +7,7 @@
 
 ### 앱 실행시 ListVC에 Data 불러오기
 #### 클로저
-기존 클로저 방식을 통해  viewModel이 가진 프로젝트가 정상적으로 네트워킹하여 데이터를 가져와 `projects`에 저장할 경우  
+기존 클로저 방식을 통해  viewModel이 가진 프로젝트가 정상적으로 네트워킹하여 데이터를 가져와 `projects`에 저장할 경우 
 tableView를 Reload하도록 구현하였음
 
 ```swift
