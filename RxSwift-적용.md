@@ -6,6 +6,9 @@
 
 
 ### 앱 실행시 ListVC에 Data 불러오기
+#### 클로저
+기존 클로저 방식을 통해  viewModel이 가진 프로젝트가 정상적으로 네트워킹하여 데이터를 가져와 `projects`에 저장할 경우  
+tableView를 Reload하도록 구현하였음
 
 ```swift
 # ListViewModel
@@ -46,9 +49,10 @@ func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> U
 }
 ```
 
-기존 클로저 방식을 통해  viewModel이 가진 프로젝트가 정상적으로 네트워킹하여 데이터를 가져와 `projects`에 저장할 경우 tableView를 Reload하도록 구현하였음
 
-이를 RxSwift를 적용해 정상적으로 네트워킹하여 데이터를 가져왔을 때 변경되는 output의 프로퍼티를 `subscribe` 하고 `tableView` 에 데이터를 바인딩하도록 변경하였음
+#### RxSwift
+이를 RxSwift를 적용해 정상적으로 네트워킹하여 데이터를 가져왔을 때  
+변경되는 output의 프로퍼티를 `subscribe` 하고 `tableView` 에 데이터를 바인딩하도록 변경하였음
 
 ```swift
 let input = ProjectListViewModel.Input()
@@ -75,7 +79,9 @@ output?.todoProjects
     }.disposed(by: disposeBag)
 ```
 ### ListVC에서 할일 터치시 EditDetailVC로 Data 전달
-
+#### 클로저
+ListVC에서 할일(Cell) 터치시 기존엔 `onCellSelected` 클로저를 정의하여 DetailVC를 Present하기 전 데이터가 전달되도록 구현하였음
+데이터 전달 방법은 이벤트가 발생한 셀의 index와 가진 데이터에 대한 정보(Project.state)를 전달하여 어떤 상태의 프로젝트 중 몇번째 index가 선택된 프로젝트인지 판단함
 ```swift
 # ListViewModel
 var selectedProject: Project?
@@ -123,10 +129,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 }
 ```
 
-ListVC에서 할일(Cell) 터치시 기존엔 `onCellSelected` 클로저를 정의하여 DetailVC를 Present하기 전 데이터가 전달되도록 구현하였음
-
-데이터 전달 방법은 이벤트가 발생한 셀의 index와 가진 데이터에 대한 정보(Project.state)를 전달하여 어떤 상태의 프로젝트 중 몇번째 index가 선택된 프로젝트인지 판단함
-
+#### RxCocoa
 이를 RxCocoa로 리팩터링하여 기존에 정의됐던 클로저와 Delegate Method를 제거함으로써 Bind Code의 코드 응집도를 높였음 
 
 ```swift
@@ -148,10 +151,9 @@ tableViews.forEach {
 ```
 
 ### EditDetailVC에서 할일 수정시 Data 업데이트
-1) 클로저 활용
+#### 클로저
 
-1. 서버에 데이터 전달
-- done 버튼 터치시 뷰가 dismiss되며 뷰모델의 모델을 서버에 업데이트
+done 버튼 터치시 뷰가 dismiss되며 뷰모델의 모델을 서버에 업데이트
 
 ```swift
 //EditDetailVC
@@ -194,7 +196,6 @@ func update(with project: Project) {
 }
 ```
 
-1. 뷰에 업데이트된 데이터 반영
 - 이후 업데이트된 repo의 프로젝트(데이터)를 불러와 viewmodel을 업데이트하고, 클로저를 활용하여 테이블뷰 리로드를 통해 ListVC를 업데이트
 
 ```swift
@@ -225,7 +226,7 @@ viewModel.onUpdated = {
 }
 ```
 
-2) Rx 적용시
+#### RxSwift
 
 done 버튼을 RxCocoa를 활용하여 observable로 만들고 뷰모델에서 이를 subscribe하여
 
