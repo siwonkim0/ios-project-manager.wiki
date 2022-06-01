@@ -74,7 +74,7 @@ output?.todoProjects
         }
     }.disposed(by: disposeBag)
 ```
-- ListVC에서 할일 터치시 EditDetailVC로 Data 전달
+### ListVC에서 할일 터치시 EditDetailVC로 Data 전달
 
 ```swift
 # ListViewModel
