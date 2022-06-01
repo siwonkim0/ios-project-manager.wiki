@@ -1,6 +1,7 @@
 ### 앱 실행시 ListVC에 서버 데이터 불러오기
 
 ```swift
+# ListViewModel
 private var projects: [Project] = [] {
     didSet {
 	onUpdated?()
@@ -13,6 +14,7 @@ func fetchAll() {
 ```
 
 ```swift
+# ListViewController
 viewModel?.onUpdated = {
     self.tableViews.forEach 
         $0.reloadData()
