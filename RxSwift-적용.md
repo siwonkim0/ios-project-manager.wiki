@@ -55,6 +55,7 @@ func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> U
 변경되는 output의 프로퍼티를 `subscribe` 하고 `tableView` 에 데이터를 바인딩하도록 변경했다
 
 ```swift
+# ListViewController
 let input = ProjectListViewModel.Input()
 let output = self.viewModel?.transform(input: input)
 
